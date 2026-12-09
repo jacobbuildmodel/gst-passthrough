@@ -302,7 +302,8 @@ mas.gov.sg HTML pages but not MAS PDFs, which return 403.
     no longer on the open data portal. Two checks four days apart.
     Checked again 9 December 2026: the same message. Since that date the article says
     what has gone is the downloadable dataset with its item-level series; the 2019-based
-    All Items index is still printed in the MAS and MTI releases (items 17, 18, 23).
+    All Items index is printed in the MAS and MTI releases of 2023 and 2024, still
+    online (items 17, 18, 23).
 
 ## Note on API access, 8 September 2026
 

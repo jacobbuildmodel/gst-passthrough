@@ -19,11 +19,13 @@ and 8, and the site's corrections page); the draft keeps its first wording, with
 at the top.
 
 Headline result: the aggregate index cannot detect a rate change this small. Against
-0.59 log points of January noise, one event gives 35 per cent power for a step of 0.93,
-full pass-through on a taxed item, and 20 to 25 per cent for the 0.66 to 0.75 that full
-pass-through means for All Items, where five to seven events would be needed for 80
+0.67 log points of January noise, measured with each year left out of its own
+baseline, one event gives under 30 per cent power for a step of 0.93, full
+pass-through on a taxed item, and 15 to 20 per cent for the 0.66 to 0.75 that full
+pass-through means for All Items, where seven to nine events would be needed for 80
 (corrected 9 December 2026; it used to give 35 per cent and four events for the
-headline index). In the 32 series that barely move in an
+headline index, from 0.59 of noise measured with each year inside its own baseline,
+which understates it). In the 32 series that barely move in an
 ordinary January, both GST years stand out at 8.2 and 5.5 standard deviations, and
 water supply, whose every price change in eleven years traces to a dated PUB decision,
 rose 1.02 and 0.97 per cent in the two GST Januaries against statutory amounts of 0.93
@@ -149,8 +151,9 @@ published cannot let git rewrite line endings on checkout, so `.gitattributes` s
 The series that was actually published during the 2023 and 2024 rate changes was the
 2019-base index. data.gov.sg has since unpublished it as a downloadable dataset:
 `d_ba8a05c8908b5e1dc13540286d585f8a` returns "dataset not found" (checked
-4 September and 9 December 2026). Its All Items index and main components are still
-printed in Table A.1 of the MAS and MTI monthly releases;
+4 September and 9 December 2026). Its All Items index and main components are
+printed in Table A.1 of the MAS and MTI monthly releases of 2023 and 2024, still
+online;
 `raw/cpi_2019base_all_items_releases.csv` carries the All Items column for 2023 and
 2024. The current 2024-base series re-links history using weights from the 2023
 Household Expenditure Survey.

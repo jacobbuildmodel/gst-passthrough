@@ -50,16 +50,28 @@ range 2.4 log points wide. The signal is 0.930. So:
     events needed for 80 per cent power            4
     January GST events with usable data            2, one of them on a basket seam
 
-Corrected 9 December 2026. 0.930 is full pass-through on a taxed item. On All Items,
-a fifth to three tenths of which carries no GST, full pass-through is 0.66 to 0.75
-(THESIS_ADDENDUM.md section 7). For that signal the same calculation gives:
+Corrected 9 December 2026, on two counts. First, the figures above are too high. Each
+placebo year sat in its own baseline, so it helped fit the line it was measured
+against, which shrinks its residual and understates the noise. Power is about a new
+January, so each placebo year is now left out of its own baseline: the sd is 0.668,
+close to the 0.650 prediction se of the 2023 interval. For the 0.930 step:
 
-    power of a two-sided 5% test with one event    20 to 25 per cent
-    events needed for 80 per cent power            5 to 7
-    smallest step the test can tell from zero      1.405 (half the 2023 interval)
+    power of a two-sided 5% test with one event    28.6 per cent (under 30)
+    events needed for 80 per cent power            5
 
-08_final_estimates.py prints these in the block added on that date. The article had
-given 35 per cent and four events for the headline index; it now gives both.
+Second, 0.930 is full pass-through on a taxed item. On All Items, a fifth to three
+tenths of which carries no GST, full pass-through is 0.66 to 0.75 (THESIS_ADDENDUM.md
+section 7). For that signal, with the same leave-one-out sd:
+
+    power of a two-sided 5% test with one event    16.5 to 20.1 per cent (15 to 20)
+    events needed for 80 per cent power            7 to 9
+    smallest measured step the test can tell
+      from zero                                    1.405 (half the 2023 interval)
+
+08_final_estimates.py prints these in the block added on that date; its first power
+block is kept as first run. The article had given 35 per cent and four events for the
+headline index; it now gives under 30 per cent for a 0.93 step, and 15 to 20 per cent
+and seven to nine events for the headline index.
 
 T6 fails and F6 triggers. THESIS.md committed in advance that if placebo Januaries
 showed excess steps like the event years, no pass-through number would be publishable
@@ -220,8 +232,8 @@ not settle January 2024 either: noise is the limit, not the missing file.
 What has gone is the downloadable 2019-based dataset with its item-level series:
 data.gov.sg dataset d_ba8a05c8908b5e1dc13540286d585f8a returns "dataset not found"
 (checked 4 September and 9 December 2026). The 2019-based All Items index and its main
-components are still printed in the MAS and MTI monthly releases;
-raw/cpi_2019base_all_items_releases.csv carries the All Items column for 2023 and 2024.
+components are printed in the MAS and MTI monthly releases of 2023 and 2024, still
+online; raw/cpi_2019base_all_items_releases.csv carries the All Items column for 2023 and 2024.
 
 Water Supply largely escapes this: a single item's index does not depend on how items
 are weighted together, though a new basket can still change what an item prices.
@@ -265,8 +277,8 @@ supply shows full pass-through twice, against a verified administrative record. 
 publicly subsidised education shows zero, as the absorption policy predicts. That the
 official 1.0 percentage point is the same for two events whose arithmetic differs.
 That the downloadable 2019-based dataset, with its item-level series, has been
-withdrawn from the open portal; its All Items index is still printed in the releases,
-and its January 2024 step does not settle the question either (section 7, corrected
+withdrawn from the open portal; its All Items index is printed in the releases of 2023
+and 2024, still online, and its January 2024 step does not settle the question either (section 7, corrected
 9 December 2026).
 
 CANNOT: any aggregate pass-through estimate. That the GST rise did not pass through.

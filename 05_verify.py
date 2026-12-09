@@ -79,7 +79,7 @@ for m in range(1, 13):
 print(f"    range {min(gaps):+.3f} to {max(gaps):+.3f} pp; mean over the year {sum(gaps)/12:+.3f} pp")
 print(f"\n  The difference comes from new weights and new samples of items and outlets")
 print(f"  (SingStat ip-e61). It is not a measure of the GST effect and is not compared")
-print(f"  with one. What it does mean: the December-to-January step in the current file")
+print(f"  with one. What does matter: the December-to-January step in the current file")
 print(f"  joins an old-basket December to a new-basket January, so no tax effect is read")
 print(f"  from it. The old basket's own step for January 2024 is in 08_final_estimates.py.")
 

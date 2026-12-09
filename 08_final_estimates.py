@@ -48,10 +48,13 @@ def steps(series, month):
     return pd.Series(out).sort_index()
 
 
-def predict_excess(series, year, month, y_from, y_to, use_cny):
+def predict_excess(series, year, month, y_from, y_to, use_cny, leave_out=False):
+    # leave_out=True also drops `year` from its own baseline (used by the power block of
+    # 9 December 2026). The default leaves every earlier result as first computed.
     g = steps(series, month)
     g = g[(g.index >= y_from) & (g.index <= y_to)]
     excl = GST_JAN if month == 1 else GST_JUL
+    if leave_out: excl = excl | {year}
     base = g[~g.index.isin(excl)]
     if year not in g.index or len(base) < 8: return None
     cols = [np.ones(len(base))]
@@ -92,6 +95,10 @@ for ev, mth, yf, yt in [(2023, 1, 2010, 2026), (2024, 1, 2010, 2026), (2007, 7, 
 print("\n" + "=" * 102)
 print("POWER. Can this design detect full pass-through at all?")
 print("=" * 102)
+# Kept as first run. Each placebo year here sits in its own baseline, so its residual is
+# shrunk and this sd understates the noise a new January faces. The block added on
+# 9 December 2026 below leaves each year out of its own baseline; its figures replace
+# these (35 per cent and four events overstate the power of the test).
 plac = [predict_excess("All Items", y, 1, 2010, 2026, True) for y in range(2010, 2027)
         if y not in GST_JAN]
 plac = [p for p in plac if p]
@@ -115,17 +122,33 @@ print("=" * 102)
 # The block above tests for 0.930, full pass-through on a taxed item. A fifth to three
 # tenths of the 2019 basket carries no GST, so full pass-through on All Items is
 # 0.66 to 0.75 (THESIS_ADDENDUM.md section 7: GST-liable share 70.21 to 80.22 per cent).
-# Same placebo sd and the same formulas as above, applied to that smaller signal.
-for share in (0.7021, 0.8022):
-    sig = tgt23 * share
-    ncp_h = sig / sd
-    pw_h = 1 - stats.norm.cdf(1.96 - ncp_h) + stats.norm.cdf(-1.96 - ncp_h)
-    need_h = ((1.96 + 0.842) * sd / sig) ** 2
-    print(f"  liable share {share*100:.2f}%: signal {sig:.3f}, power with ONE event {pw_h*100:.0f} per cent,"
-          f" events needed for 80 per cent {np.ceil(need_h):.0f} ({need_h:.2f})")
+#
+# Noise: each placebo year is LEFT OUT OF ITS OWN BASELINE. Power is about a new
+# January, one the baseline has not seen. In the block above every placebo year helped
+# fit the line it is then measured against, which pulls its residual towards zero, so
+# that sd (0.590) understates the noise and overstates the power. Leaving each year out
+# gives about 0.67, close to the 0.650 prediction se that the article's own interval
+# for January 2023 uses. (Moderator's decision of 9 December 2026, on the checker's
+# finding; the same z test and events formula as above, only the sd changes.)
 r23 = res[(2023, "All Items")]
+plac_loo = [predict_excess("All Items", y, 1, 2010, 2026, True, leave_out=True)
+            for y in range(2010, 2027) if y not in GST_JAN]
+plac_loo = [p for p in plac_loo if p]
+sd_loo = np.std([p["excess"] for p in plac_loo], ddof=1)
+print(f"  Placebo January excesses, each year left out of its own baseline: n={len(plac_loo)},"
+      f" sd={sd_loo:.3f} log points")
+print(f"  (in its own baseline, as above: {sd:.3f}; prediction se of the January 2023 interval:"
+      f" {r23['se']:.3f})")
+for label, sig in [("taxed item, full pass-through", tgt23),
+                   ("All Items, liable share 70.21%", tgt23 * 0.7021),
+                   ("All Items, liable share 80.22%", tgt23 * 0.8022)]:
+    ncp_h = sig / sd_loo
+    pw_h = 1 - stats.norm.cdf(1.96 - ncp_h) + stats.norm.cdf(-1.96 - ncp_h)
+    need_h = ((1.96 + 0.842) * sd_loo / sig) ** 2
+    print(f"  {label}: signal {sig:.3f}, power with ONE event {pw_h*100:.1f} per cent,"
+          f" events needed for 80 per cent {np.ceil(need_h):.0f} ({need_h:.2f})")
 half = stats.t.ppf(.975, r23["dof"]) * r23["se"]
-print(f"  Smallest January 2023 step the All Items test can tell from zero: {half:.3f}")
+print(f"  Smallest measured January 2023 step the All Items test can tell from zero: {half:.3f}")
 print(f"  (half the width of the 95% prediction interval), {half/(tgt23*0.8022):.1f} to"
       f" {half/(tgt23*0.7021):.1f} times full pass-through on All Items.")
 
