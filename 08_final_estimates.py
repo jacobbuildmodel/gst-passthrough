@@ -110,6 +110,49 @@ print(f"  of those sits on a basket revision. So the design has {need:.1f} times
 print(f"  events than it needs, and this is a property of the world, not of the code.")
 
 print("\n" + "=" * 102)
+print("POWER FOR THE HEADLINE SIGNAL (added 9 December 2026)")
+print("=" * 102)
+# The block above tests for 0.930, full pass-through on a taxed item. A fifth to three
+# tenths of the 2019 basket carries no GST, so full pass-through on All Items is
+# 0.66 to 0.75 (THESIS_ADDENDUM.md section 7: GST-liable share 70.21 to 80.22 per cent).
+# Same placebo sd and the same formulas as above, applied to that smaller signal.
+for share in (0.7021, 0.8022):
+    sig = tgt23 * share
+    ncp_h = sig / sd
+    pw_h = 1 - stats.norm.cdf(1.96 - ncp_h) + stats.norm.cdf(-1.96 - ncp_h)
+    need_h = ((1.96 + 0.842) * sd / sig) ** 2
+    print(f"  liable share {share*100:.2f}%: signal {sig:.3f}, power with ONE event {pw_h*100:.0f} per cent,"
+          f" events needed for 80 per cent {np.ceil(need_h):.0f} ({need_h:.2f})")
+r23 = res[(2023, "All Items")]
+half = stats.t.ppf(.975, r23["dof"]) * r23["se"]
+print(f"  Smallest January 2023 step the All Items test can tell from zero: {half:.3f}")
+print(f"  (half the width of the 95% prediction interval), {half/(tgt23*0.8022):.1f} to"
+      f" {half/(tgt23*0.7021):.1f} times full pass-through on All Items.")
+
+print("\n" + "=" * 102)
+print("JANUARY 2024 ON THE OLD BASKET (added 9 December 2026; EXPLORATORY, the data had been seen)")
+print("=" * 102)
+# The current file's December-to-January 2024 step joins an old-basket December to a
+# new-basket January. The 2019-based All Items levels for both months are printed in
+# Table A.1 of the MAS and MTI releases (raw/cpi_2019base_all_items_releases.csv). The
+# prediction for 2024 is unchanged (2024 is never in its own baseline); only the observed
+# step changes.
+old = pd.read_csv("raw/cpi_2019base_all_items_releases.csv").set_index("date")["all_items_2019base"]
+r24 = res[(2024, "All Items")]
+obs_old = 100 * (np.log(old["2024-01"]) - np.log(old["2023-12"]))
+exc_old = obs_old - r24["predicted"]
+tq = stats.t.ppf(.975, r24["dof"])
+print(f"  All Items, old basket   observed {obs_old:+6.3f}  predicted {r24['predicted']:+6.3f}"
+      f"  excess {exc_old:+6.3f}  se {r24['se']:.3f}"
+      f"  95% PI [{exc_old - tq*r24['se']:+.2f},{exc_old + tq*r24['se']:+.2f}]")
+print(f"  (current file, for comparison: observed {r24['observed']:+.3f}, excess {r24['excess']:+.3f})")
+print(f"  The release prints the old-basket month-on-month change as -0.7 per cent;"
+      f" from the levels {100*(old['2024-01']/old['2023-12']-1):+.3f}.")
+print(f"  The interval holds zero and reaches only the bottom of the range for full")
+print(f"  pass-through on All Items ({tgt23*0.7021:.3f} to {tgt23*0.8022:.3f} log points; 0.66 to 0.75")
+print(f"  per cent), so the old series does not settle January 2024 either.")
+
+print("\n" + "=" * 102)
 print("IS THE 2007 RESULT THE TAX? Contribution of Housing & Utilities.")
 print("=" * 102)
 W = {"Food":2117,"Clothing & Footwear":212,"Housing & Utilities":2485,

@@ -5,7 +5,7 @@ a48b09388082c3545e461d5c58bb6b90, downloaded 7 September 2026 from data.gov.sg
 dataset d_bdaff844e3ef89d39fceb962ff8f0791.
 
 Pipeline validated first: year-on-year rates computed from this file reproduce the
-rates MTI printed contemporaneously on the 2019 base, for January 2023 All Items
+rates MAS and MTI printed contemporaneously on the 2019 base, for January 2023 All Items
 (6.638 against 6.6), Food (8.137 against 8.1) and Accommodation (5.028 against 5.0).
 Index levels differ because the bases differ. Percentage changes match, which is what
 ip-e61's scalar link factor predicts.
@@ -49,6 +49,17 @@ range 2.4 log points wide. The signal is 0.930. So:
     power of a two-sided 5% test with one event    35 per cent
     events needed for 80 per cent power            4
     January GST events with usable data            2, one of them on a basket seam
+
+Corrected 9 December 2026. 0.930 is full pass-through on a taxed item. On All Items,
+a fifth to three tenths of which carries no GST, full pass-through is 0.66 to 0.75
+(THESIS_ADDENDUM.md section 7). For that signal the same calculation gives:
+
+    power of a two-sided 5% test with one event    20 to 25 per cent
+    events needed for 80 per cent power            5 to 7
+    smallest step the test can tell from zero      1.405 (half the 2023 interval)
+
+08_final_estimates.py prints these in the block added on that date. The article had
+given 35 per cent and four events for the headline index; it now gives both.
 
 T6 fails and F6 triggers. THESIS.md committed in advance that if placebo Januaries
 showed excess steps like the event years, no pass-through number would be publishable
@@ -128,6 +139,16 @@ The small excess over statutory is consistent with rounding to the cent in billi
 That explanation has NOT been verified against PUB's billing rules and must not be
 asserted. State the gap; do not explain it.
 
+9 December 2026: the article now gives cent rounding as the likely reason and says it
+is not established. PUB's price for the first 40 cubic metres a month is 2.74 dollars
+before GST (SOURCES.md item 19; the release's Annex A gives tariff 1.21, water
+conservation tax 0.61 and waterborne tax 0.92). With GST, rounded to the cent, it is
+2.93, 2.96 and 2.99 dollars at 7, 8 and 9 per cent: steps of +1.0239 and +1.0135 per
+cent, against +1.0231 and +0.9734 observed. That fits 2023 and is close in 2024. A bill
+on the unrounded tariff rises by the statutory 0.9346 and 0.9259. Whether the index
+prices the rounded figure has not been confirmed with PUB. The article no longer says
+the two moves are "the tax and nothing else"; it says they line up with the tax.
+
 ## 6. The absorption policy is confirmed in 2023 and not in 2024
 
 MOF states the government absorbs GST on publicly subsidised education, so a zero step
@@ -169,27 +190,50 @@ not twice, and gives the 2024 number.
 ip-e61: the 2024-based indices commence from January 2024. So the December to January
 step spans the basket revision.
 
-Measured directly: All Items year-on-year for January 2024 was published at the time
-as 2.9 per cent on the 2019 base. The same month in the current file computes to
-3.112 per cent. The revision moved that month's published inflation rate by
-+0.212 percentage points, which is 21 per cent of the entire official 1.0 point GST
-effect. A revision that size sits on top of a signal that size.
+Corrected 9 December 2026. This section used to subtract the printed, rounded 2.9 per
+cent, read the result, +0.212 points, as "21 per cent of the entire official 1.0 point
+GST effect", and say that the 2019-base series was "the series that would settle it".
+All three were wrong. The corrected figures follow; 05_verify.py and
+08_final_estimates.py print them.
+
+Measured from index levels: All Items year on year for January 2024 was 2.850 per cent
+on the 2019 base (Table A.1 of the MAS and MTI release of 23 February 2024, 111.397 to
+114.572, printed as 2.9) and is 3.112 per cent in the current file (95.772 to 98.752).
+The two vintages differ by +0.261 percentage points. The difference comes from new
+weights and new samples of items and outlets (ip-e61). It is not a measure of the GST
+effect and is not compared with one. Nor is it special to January: across the twelve
+months of 2024 it runs from +0.282 (March) to -0.272 (October) and averages +0.024.
 
 43 of 207 series in the file begin exactly at 2024-01, so the seam changes
 composition, not only weights.
 
-The series that would settle it, the 2019-base monthly index published throughout
-2024, has been unpublished from data.gov.sg. Dataset
-d_ba8a05c8908b5e1dc13540286d585f8a returns "dataset not found".
+What the seam does mean: the December-to-January step in the current file joins an
+old-basket December to a new-basket January (-0.429 per cent), so no tax effect is read
+from it. The old basket's own step is public. The release prints All Items at -0.7 per
+cent month on month (-0.668 from the levels), "as lower accommodation and private
+transport costs outweighed the increase in core CPI". Through the same estimator as
+2023 (EXPLORATORY: the data had been seen) the excess is -0.711 log points, 95%
+prediction interval [-2.08, +0.66]. The interval holds zero and reaches only the bottom
+of the 0.66 to 0.75 range for full pass-through on All Items. So the old series does
+not settle January 2024 either: noise is the limit, not the missing file.
 
-Water Supply escapes all of this, because a single item's index does not depend on
-how items are weighted together.
+What has gone is the downloadable 2019-based dataset with its item-level series:
+data.gov.sg dataset d_ba8a05c8908b5e1dc13540286d585f8a returns "dataset not found"
+(checked 4 September and 9 December 2026). The 2019-based All Items index and its main
+components are still printed in the MAS and MTI monthly releases;
+raw/cpi_2019base_all_items_releases.csv carries the All Items column for 2023 and 2024.
+
+Water Supply largely escapes this: a single item's index does not depend on how items
+are weighted together, though a new basket can still change what an item prices.
 
 ## 8. The official figure is not a measurement
 
 MAS, April 2023: 2023 core inflation 3.5-4.5 per cent including GST, 2.5-3.5 per cent
-excluding. MTI, February 2024: 2024 headline and core 2.5-3.5 per cent including GST,
-1.5-2.5 per cent excluding. Both imply exactly 1.0 percentage point.
+excluding. MAS and MTI, February 2024: 2024 headline and core 2.5-3.5 per cent including
+GST, 1.5-2.5 per cent excluding. Both imply exactly 1.0 percentage point. (Corrected 9
+December 2026: the February 2024 release is MAS and MTI's together, not MTI's. Their
+release of 23 February 2023 gave the same one point for 2023 headline, 5.5-6.5 against
+4.5-5.5, as well as for core, 3.5-4.5 against 2.5-3.5.)
 
 The two should differ. Statutory pass-through is 0.9346 per cent in 2023 and 0.9259
 in 2024, and the 2024 basket carries more exempt accommodation than the 2019 basket
@@ -220,7 +264,10 @@ January, both rate changes are visible at 8.2 and 5.5 standard deviations. That 
 supply shows full pass-through twice, against a verified administrative record. That
 publicly subsidised education shows zero, as the absorption policy predicts. That the
 official 1.0 percentage point is the same for two events whose arithmetic differs.
-That the series needed to check January 2024 has been withdrawn from the open portal.
+That the downloadable 2019-based dataset, with its item-level series, has been
+withdrawn from the open portal; its All Items index is still printed in the releases,
+and its January 2024 step does not settle the question either (section 7, corrected
+9 December 2026).
 
 CANNOT: any aggregate pass-through estimate. That the GST rise did not pass through.
 That firms over-shifted in general. That the low-noise result generalises to the 80

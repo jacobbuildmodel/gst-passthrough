@@ -207,8 +207,10 @@ mas.gov.sg HTML pages but not MAS PDFs, which return 403.
     2023=100)", February 2024, and concerns producer prices, not consumer prices.
     Recorded so a later session does not re-fetch it.
 
-17. Ministry of Trade and Industry, "Consumer Price Developments in January 2023",
-    released 23 February 2023. Base 2019 = 100.
+17. Monetary Authority of Singapore and Ministry of Trade and Industry (a joint
+    release, signed by both), "Consumer Price Developments in January 2023",
+    released 23 February 2023. Base 2019 = 100. Issuer corrected 9 December 2026
+    (was "Ministry of Trade and Industry").
     https://www.mti.gov.sg/-/media/MTI/Newsroom/Press-Releases/2023/02/Consumer-Price-Developments-in-January-2023.pdf
     Retrieved 7 September 2026. PRIMARY, and contemporaneous with the first event.
     Table A.1 index levels for January 2023 quoted in the release: All Items 111.397,
@@ -219,12 +221,21 @@ mas.gov.sg HTML pages but not MAS PDFs, which return 403.
     Transport 14.3%, Accommodation 5.0%.
     Quoted on GST: "the one-off effect of the 1%-point GST increase as well as
     seasonal effects associated with the Chinese New Year".
+    Re-retrieved 9 December 2026 from the file linked on the meti.gov.sg release page,
+    https://isomer-user-content.by.gov.sg/1004/a674a239-4501-4218-b2aa-b3f2bab7a5c5/Consumer-Price-Developments-in-January-2023.pdf
+    md5 7307305ffcd7d2dd78acd6653754d0b8. Its outlook, quoted: "For 2023 as a whole,
+    headline and core inflation are projected to average 5.5-6.5% and 3.5-4.5%,
+    respectively. Excluding the transitory effects of the 1%-point increase in the GST
+    to 8%, headline and core inflation are expected to come in at 4.5-5.5% and
+    2.5-3.5%, respectively." So the one point was given for headline as well as core.
     STATUS UNDER A4: these are figures read off a document. They are quotable as
     primary but they are NOT the analysis. The analysis must come from a downloaded
     series file. Use these as a cross-check on whatever the file gives.
 
-18. Ministry of Trade and Industry, "Consumer Price Developments in January 2024",
-    released 23 February 2024. Base 2019 = 100.
+18. Monetary Authority of Singapore and Ministry of Trade and Industry (a joint
+    release, signed by both), "Consumer Price Developments in January 2024",
+    released 23 February 2024. Base 2019 = 100. Issuer corrected 9 December 2026
+    (was "Ministry of Trade and Industry").
     https://www.mti.gov.sg/-/media/MTI/Newsroom/Press-Releases/2024/02/Consumer-Price-Developments-in-January-2024.pdf
     Retrieved 7 September 2026. PRIMARY, and contemporaneous with the second event,
     a year before the rebasing existed.
@@ -240,6 +251,13 @@ mas.gov.sg HTML pages but not MAS PDFs, which return 403.
     USED FOR: the implied 1.0 percentage point for the 2024 event, which matches the
     2023 implied figure exactly although the mechanical effects differ. See
     THESIS_ADDENDUM.md sections 11 and 12.
+    Re-retrieved 9 December 2026,
+    https://www.mas.gov.sg/-/media/mas-media-library/news/consumer-price-developments/2024/inflation202401.pdf
+    md5 493d1165ceb7a64c553f6cf27665e997. Also quoted: "On a m-o-m basis, CPI-All
+    Items fell by 0.7%, as lower accommodation and private transport costs outweighed
+    the increase in core CPI." Table A.1 All Items levels, 2023-01 to 2024-01, are in
+    raw/cpi_2019base_all_items_releases.csv (January 2024: 114.572 against 111.397 a
+    year earlier, 2.850 per cent, printed as 2.9).
 
 ## Access routes learned, for later sessions
 
@@ -282,6 +300,9 @@ mas.gov.sg HTML pages but not MAS PDFs, which return 403.
     PRIMARY, in the sense that the portal's own response is the evidence.
     USED FOR: the article's claim that the index in force during both rate changes is
     no longer on the open data portal. Two checks four days apart.
+    Checked again 9 December 2026: the same message. Since that date the article says
+    what has gone is the downloadable dataset with its item-level series; the 2019-based
+    All Items index is still printed in the MAS and MTI releases (items 17, 18, 23).
 
 ## Note on API access, 8 September 2026
 
@@ -347,6 +368,19 @@ run on Jacob's own machine, with the result uploaded.
     Both are right: the 2017 revision was implemented in two phases, July 2017 and
     July 2018, which is exactly what the CPI water series shows.
 
+## Added 9 December 2026
+
+23. Monetary Authority of Singapore and Ministry of Trade and Industry, "Consumer
+    Price Developments in December 2024", released 23 January 2025. Base 2019 = 100.
+    https://www.mas.gov.sg/-/media/mas-media-library/news/consumer-price-developments/2024/inflation202412.pdf
+    Retrieved 9 December 2026, md5 de599ace60d9dc7dcb2b48fb0cdf9bb1. PRIMARY.
+    Table A.1 All Items levels, 2023-12 to 2024-12, are in
+    raw/cpi_2019base_all_items_releases.csv; December 2023 and January 2024 match
+    item 18 to the third decimal.
+    USED FOR: the difference between the 2019-based and 2024-based year-on-year rates
+    in each month of 2024 (05_verify.py): +0.261 in January, +0.282 in March, -0.272 in
+    October, +0.024 on average. Only the All Items column was transcribed.
+
 ## Open questions closed on 8 September 2026
 
 - Whether MAS published a methodology behind the 1.0 percentage point. CLOSED. It is
@@ -362,9 +396,12 @@ run on Jacob's own machine, with the result uploaded.
 
 ## Still open
 
-- The 2019-base monthly series. Not supplied. No claim in the article depends on it.
+- The 2019-base monthly series as a downloadable dataset. Not supplied. Since 9
+  December 2026 the article cites the 2019-based All Items levels for 2023 and 2024,
+  transcribed from Table A.1 of the MAS and MTI releases (items 18 and 23).
 - Exact statutory effective dates for the 2003, 2004 and 2007 changes. The article
   names no day for any of those three.
 - Whether PUB rounds billed rates to the cent, which would explain the 0.089 and
-  0.048 percentage point excess over statutory in the water series. The article
-  states the gap and does not explain it.
+  0.048 percentage point excess over statutory in the water series. Since 9 December
+  2026 the article gives cent rounding of PUB's published price as the likely reason
+  and says it is not established (RESULTS.md section 5).

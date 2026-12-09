@@ -11,6 +11,15 @@ JOB 2 (measuring the revision). Post-seam. A year-on-year rate for January 2024
 spans the basket change, so the current file and the contemporaneous release SHOULD
 disagree. The size of that disagreement is the reweighting effect on the published
 number. It is not a pipeline error and must not be reported as one.
+
+Corrected 9 December 2026. Job 2 used to subtract the printed, rounded 2.9 per cent,
+which gave +0.21, and then divided that by the official 1.0 point GST figure ("21 per
+cent of the entire official GST effect"). Both steps were wrong. The 2019-based rate
+is now computed from the release's index levels (raw/cpi_2019base_all_items_releases.csv,
+Table A.1), which gives 2.85 and a difference of 0.26. And the difference is a gap
+between two vintages of the index, from new weights and new samples of items and
+outlets (SingStat ip-e61); it is not a GST effect and is not compared with one. It is
+about as large in other months of 2024, in both directions, which the job now prints.
 """
 import pandas as pd
 
@@ -23,11 +32,11 @@ def yoy(series, dt):
     a, b = w[series].get(dt), w[series].get(f"{y-1}-{m:02d}")
     return None if (pd.isna(a) or pd.isna(b)) else 100 * (a / b - 1)
 
-TOL = 0.06  # MTI prints one decimal, so rounding alone permits 0.05
+TOL = 0.06  # the release prints one decimal, so rounding alone permits 0.05
 
 print("=" * 88)
 print("JOB 1  PIPELINE VALIDATION, pre-seam only")
-print("       source: MTI, Consumer Price Developments in January 2023, 23 Feb 2023")
+print("       source: MAS and MTI, Consumer Price Developments in January 2023, 23 Feb 2023")
 print("=" * 88)
 PRE = [("All Items", "2023-01", 6.6), ("Food", "2023-01", 8.1),
        ("Accommodation", "2023-01", 5.0)]
@@ -44,20 +53,35 @@ print(f"\n  PIPELINE {'VALIDATED' if ok else 'BROKEN - stop here'}")
 
 print("\n" + "=" * 88)
 print("JOB 2  MEASURING THE REVISION, post-seam")
-print("       source: MTI, Consumer Price Developments in January 2024, 23 Feb 2024")
+print("       source: MAS and MTI, Consumer Price Developments in January 2024, 23 Feb 2024,")
+print("       and in December 2024, 23 Jan 2025: Table A.1 index levels, 2019 = 100")
 print("=" * 88)
+old = pd.read_csv("raw/cpi_2019base_all_items_releases.csv").set_index("date")["all_items_2019base"]
+
+def yoy_old(dt):
+    y, m = int(dt[:4]), int(dt[5:])
+    return 100 * (old[dt] / old[f"{y-1}-{m:02d}"] - 1)
+
 got = yoy("All Items", "2024-01")
-pub = 2.9
+pub = yoy_old("2024-01")
 print(f"  All Items January 2024 year-on-year")
-print(f"    as published at the time, 2019 base, HES 2017/18 weights   {pub:.1f}%")
+print(f"    as published at the time, 2019 base, HES 2017/18 weights   {pub:.3f}%  "
+      f"(levels {old['2023-01']:.3f} -> {old['2024-01']:.3f}; printed as 2.9)")
 print(f"    as it stands now,         2024 base, HES 2023 weights      {got:.3f}%")
-print(f"    revision                                                   {got-pub:+.3f} pp")
-print(f"\n  Full statutory pass-through of the 8 to 9 per cent change is 0.926 per cent,")
-print(f"  and the official GST contribution is quoted as 1.0 percentage point. The")
-print(f"  rebasing alone moved this month's published inflation rate by {got-pub:+.2f} pp,")
-print(f"  which is {abs(got-pub)/1.0*100:.0f} per cent of the entire official GST effect.")
-print(f"\n  That is the bound. The January 2024 event cannot be estimated from this file,")
-print(f"  because a revision of this size sits on top of a signal of that size.")
+print(f"    difference between the two vintages                        {got-pub:+.3f} pp")
+print(f"\n  The same comparison for every month of 2024:")
+gaps = []
+for m in range(1, 13):
+    dt = f"2024-{m:02d}"
+    a, b = yoy("All Items", dt), yoy_old(dt)
+    gaps.append(a - b)
+    print(f"    {dt}   2024 base {a:6.3f}%   2019 base {b:6.3f}%   difference {a-b:+.3f} pp")
+print(f"    range {min(gaps):+.3f} to {max(gaps):+.3f} pp; mean over the year {sum(gaps)/12:+.3f} pp")
+print(f"\n  The difference comes from new weights and new samples of items and outlets")
+print(f"  (SingStat ip-e61). It is not a measure of the GST effect and is not compared")
+print(f"  with one. What it does mean: the December-to-January step in the current file")
+print(f"  joins an old-basket December to a new-basket January, so no tax effect is read")
+print(f"  from it. The old basket's own step for January 2024 is in 08_final_estimates.py.")
 
 print("\n" + "=" * 88)
 print("THE SEAM IS COMPOSITIONAL, NOT ONLY A REWEIGHTING")
