@@ -13,11 +13,19 @@ ANALYSIS COMPLETE. The article is published:
 [GST pass-through, 8 September 2026](https://jacobbuildmodel.github.io/economics/2026-09-08/).
 See `RESULTS.md` for the findings. The copy kept here, `2026-09-08.md`, is the draft as
 first written, with an earlier title, and still carries `draft: true`. The published
-article has been revised since; where they differ, quote the site.
+article has been revised since; where they differ, quote the site. On 9 December 2026
+four of the draft's statements were corrected on the site (RESULTS.md sections 2, 5, 7
+and 8, and the site's corrections page); the draft keeps its first wording, with a note
+at the top.
 
-Headline result: the aggregate index cannot detect a rate change this small. The
-signal is 0.93 log points against 0.59 of January noise, giving 35 per cent power
-where four events would be needed for 80. In the 32 series that barely move in an
+Headline result: the aggregate index cannot detect a rate change this small. Against
+0.67 log points of January noise, measured with each year left out of its own
+baseline, one event gives under 30 per cent power for a step of 0.93, full
+pass-through on a taxed item, and 15 to 20 per cent for the 0.66 to 0.75 that full
+pass-through means for All Items, where seven to nine events would be needed for 80
+(corrected 9 December 2026; it used to give 35 per cent and four events for the
+headline index, from 0.59 of noise measured with each year inside its own baseline,
+which understates it). In the 32 series that barely move in an
 ordinary January, both GST years stand out at 8.2 and 5.5 standard deviations, and
 water supply, whose every price change in eleven years traces to a dated PUB decision,
 rose 1.02 and 0.97 per cent in the two GST Januaries against statutory amounts of 0.93
@@ -141,14 +149,20 @@ published cannot let git rewrite line endings on checkout, so `.gitattributes` s
 ## A note on the data source
 
 The series that was actually published during the 2023 and 2024 rate changes was the
-2019-base index. data.gov.sg has since unpublished it: dataset
-`d_ba8a05c8908b5e1dc13540286d585f8a` returns "dataset not found" as of
-4 September 2026. The current 2024-base series re-links history using weights from
-the 2023 Household Expenditure Survey.
+2019-base index. data.gov.sg has since unpublished it as a downloadable dataset:
+`d_ba8a05c8908b5e1dc13540286d585f8a` returns "dataset not found" (checked
+4 September and 9 December 2026). Its All Items index and main components are
+printed in Table A.1 of the MAS and MTI monthly releases of 2023 and 2024, still
+online;
+`raw/cpi_2019base_all_items_releases.csv` carries the All Items column for 2023 and
+2024. The current 2024-base series re-links history using weights from the 2023
+Household Expenditure Survey.
 
-Whether that reweighting took effect in January 2024, the same month as the second
-rate change, or in January 2025, a year clear of it, is unresolved and is the single
-biggest threat to the 2024 estimate. It is listed as conditional request C2.
+The reweighting took effect in January 2024, the same month as the second rate change
+(SingStat ip-e61; request C2, resolved 7 September 2026). So the December-to-January
+2024 step in the current file crosses two baskets. The old basket's own step, put
+through the same estimator, does not settle January 2024 either (RESULTS.md section 7,
+corrected 9 December 2026).
 
 ## Licence
 
